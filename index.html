@@ -1,37 +1,38 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cuadro Comparativo | Metodología y Pensamiento Crítico</title>
-    <!-- Favicon SVG personalizado en neón -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23090d16'/><path d='M30 70 L50 25 L70 70 M38 55 L62 55' stroke='%2306b6d4' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/><circle cx='50' cy='25' r='6' fill='%23a855f7'/></svg>">
+    <title>Matriz Comparativa Avanzada | Metodología y Pensamiento Crítico</title>
     
-    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <!-- Tipografía Editorial: Playfair Display (Títulos), Plus Jakarta Sans (UI/Cuerpo) y JetBrains Mono (Metadatos) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     
-    <!-- Font Awesome para iconografía limpia -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    
+    <!-- Phosphor Icons (Iconografía fina y elegante) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
                         mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
-                        darkbg: '#060913',
-                        cardbg: '#0f1629',
-                        neonCyan: '#06b6d4',
-                        neonPurple: '#a855f7',
-                        neonEmerald: '#10b981',
+                        paper: '#FAF9F6',
+                        ink: '#18181B',
+                        muted: '#52525B',
+                        borderLine: '#E4E4E7',
+                        terracotta: '#C2410C',
+                        cobalt: '#1D4ED8',
+                        forest: '#15803D',
+                        amberGold: '#B45309'
                     }
                 }
             }
@@ -39,1203 +40,253 @@
     </script>
 
     <style>
-        /* Estilos base y scrollbar personalizada */
         body {
-            background-color: #060913;
-            color: #e2e8f0;
-            overflow-x: hidden;
+            background-color: #FAF9F6;
+            color: #18181B;
+            background-image: radial-gradient(#E4E4E7 1px, transparent 1px);
+            background-size: 24px 24px;
         }
 
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #060913;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #06b6d4;
+        /* Estilo de impresión limpio */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+            .shadow-sm, .shadow-md, .shadow-xl { box-shadow: none !important; }
         }
 
-        /* Fondo animado sutil con orbes neón */
-        .bg-orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(110px);
-            z-index: -1;
-            opacity: 0.22;
-            animation: floatOrb 18s infinite alternate ease-in-out;
-            pointer-events: none;
+        /* Transiciones suaves */
+        .fade-in {
+            animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        .orb-1 {
-            width: 450px;
-            height: 450px;
-            background: #06b6d4;
-            top: -100px;
-            left: -100px;
-        }
-        .orb-2 {
-            width: 500px;
-            height: 500px;
-            background: #a855f7;
-            bottom: -150px;
-            right: -100px;
-            animation-delay: -5s;
-        }
-        .orb-3 {
-            width: 350px;
-            height: 350px;
-            background: #10b981;
-            top: 40%;
-            left: 45%;
-            animation-delay: -10s;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        @keyframes floatOrb {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(40px, -30px) scale(1.08); }
-            100% { transform: translate(-30px, 40px) scale(0.95); }
-        }
-
-        /* Efectos Glassmorphism y bordes neón */
-        .glass-panel {
-            background: rgba(15, 22, 41, 0.72);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .neon-glow-cyan {
-            box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
-        }
-        .neon-glow-purple {
-            box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
-        }
-        .neon-glow-emerald {
-            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
-        }
-
-        /* Flip Card 3D para Tarjetas de Estudio */
-        .perspective-1000 {
-            perspective: 1000px;
-        }
-        .flip-card-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
-            transform-style: preserve-3d;
-        }
-        .flip-card.flipped .flip-card-inner {
-            transform: rotateY(180deg);
-        }
-        .flip-card-front, .flip-card-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            border-radius: 1rem;
-        }
-        .flip-card-back {
-            transform: rotateY(180deg);
-        }
-
-        /* Animación de entrada de vistas */
-        .view-fade-in {
-            animation: fadeInScale 0.35s ease-out forwards;
-        }
-        @keyframes fadeInScale {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+        /* Scrollbar sutil */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #FAF9F6; }
+        ::-webkit-scrollbar-thumb { background: #D4D4D8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #A1A1AA; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-amber-200/60 selection:text-ink">
 
-    <!-- Orbes de fondo animados -->
-    <div class="bg-orb orb-1"></div>
-    <div class="bg-orb orb-2"></div>
-    <div class="bg-orb orb-3"></div>
-
-    <!-- Header Principal -->
-    <header class="sticky top-0 z-30 glass-panel border-b border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <!-- Barra Superior Editorial -->
+    <header class="bg-paper/95 backdrop-blur-md border-b border-zinc-200 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
                 
-                <!-- Título y Subtítulo -->
-                <div class="flex items-start sm:items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500/20 via-purple-500/20 to-emerald-500/20 border border-cyan-500/40 flex items-center justify-center shrink-0 neon-glow-cyan">
-                        <i class="fa-solid fa-layer-group text-cyan-400 text-lg"></i>
+                <!-- Encabezado Académico -->
+                <div>
+                    <div class="flex items-center gap-2.5 text-xs font-mono uppercase tracking-widest text-terracotta font-semibold mb-1.5">
+                        <span>Compendio Metodológico</span>
+                        <span>•</span>
+                        <span>Edición Ampliada</span>
                     </div>
-                    <div>
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent">
-                                Cuadro Comparativo Académico
-                            </h1>
-                            <span class="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
-                                9 Conceptos Clave
-                            </span>
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-                            Fundamentos de lógica argumentativa, pensamiento crítico, análisis metodológico y ética.
-                        </p>
-                    </div>
+                    <h1 class="font-serif text-2xl sm:text-4xl font-bold text-ink tracking-tight leading-tight">
+                        Matriz Comparativa de Pensamiento Crítico y Lógica
+                    </h1>
+                    <p class="text-sm text-muted mt-1 max-w-2xl">
+                        Análisis multidimensional de 9 pilares fundamentales: definición formal, rol epistémico, aplicación práctica, errores frecuentes y contraste directo.
+                    </p>
                 </div>
 
-                <!-- Barra de Búsqueda en tiempo real -->
-                <div class="relative w-full lg:w-80">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                    <input 
-                        type="text" 
-                        id="searchInput" 
-                        placeholder="Buscar concepto, ejemplo o palabra..." 
-                        class="w-full pl-10 pr-9 py-2.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20 transition-all"
-                    >
-                    <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs p-1" title="Limpiar búsqueda">
-                        <i class="fa-solid fa-xmark"></i>
+                <!-- Acciones Rápidas (Copiar / Imprimir) -->
+                <div class="flex items-center gap-2.5 no-print shrink-0">
+                    <button onclick="copyMarkdownTable()" id="copyBtn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-white border border-zinc-300 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 hover:border-zinc-400 transition-all shadow-sm">
+                        <i class="ph ph-copy text-base"></i>
+                        <span>Copiar como Tabla</span>
+                    </button>
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-ink text-white text-xs font-semibold hover:bg-zinc-800 transition-all shadow-sm">
+                        <i class="ph ph-printer text-base"></i>
+                        <span>Imprimir / PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra de Navegación y Búsqueda -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mt-5 pt-4 border-t border-zinc-200/80 no-print">
+                
+                <!-- Pestañas de Modos de Estudio -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+                    <button data-view="matriz" class="nav-tab active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-ink text-white flex items-center gap-2 transition-all whitespace-nowrap">
+                        <i class="ph ph-table text-base"></i>
+                        <span>1. Matriz Detallada</span>
+                    </button>
+                    <button data-view="versus" class="nav-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-zinc-600 hover:bg-zinc-200/70 flex items-center gap-2 transition-all whitespace-nowrap">
+                        <i class="ph ph-scales text-base"></i>
+                        <span>2. Comparador Lado a Lado</span>
+                    </button>
+                    <button data-view="flujo" class="nav-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-zinc-600 hover:bg-zinc-200/70 flex items-center gap-2 transition-all whitespace-nowrap">
+                        <i class="ph ph-flow-arrow text-base"></i>
+                        <span>3. Ruta Metodológica</span>
+                    </button>
+                    <button data-view="evaluacion" class="nav-tab px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-zinc-600 hover:bg-zinc-200/70 flex items-center gap-2 transition-all whitespace-nowrap">
+                        <i class="ph ph-exam text-base"></i>
+                        <span>4. Caso Práctico (Quiz)</span>
                     </button>
                 </div>
 
+                <!-- Buscador -->
+                <div class="relative w-full md:w-72">
+                    <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 text-base"></i>
+                    <input type="text" id="searchInput" placeholder="Filtrar conceptos, criterios..." class="w-full pl-9 pr-8 py-2 bg-white border border-zinc-300 rounded-lg text-xs sm:text-sm text-ink placeholder-zinc-400 focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink transition-all">
+                    <button id="clearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-ink">
+                        <i class="ph ph-x text-sm"></i>
+                    </button>
+                </div>
             </div>
-
-            <!-- Navegación por Pestañas (Vistas Interactivas) -->
-            <nav class="flex items-center gap-2 mt-4 pt-3 border-t border-slate-800/60 overflow-x-auto pb-1 no-scrollbar" aria-label="Vistas principales">
-                <button data-tab="tabla" class="tab-btn active flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all whitespace-nowrap bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 shadow-sm">
-                    <i class="fa-solid fa-table-columns"></i>
-                    <span>Cuadro Comparativo</span>
-                </button>
-                <button data-tab="tarjetas" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent transition-all whitespace-nowrap">
-                    <i class="fa-solid fa-clone"></i>
-                    <span>Tarjetas de Estudio</span>
-                </button>
-                <button data-tab="relaciones" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent transition-all whitespace-nowrap">
-                    <i class="fa-solid fa-diagram-project"></i>
-                    <span>Relaciones Clave</span>
-                </button>
-                <button data-tab="quiz" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent transition-all whitespace-nowrap">
-                    <i class="fa-solid fa-brain"></i>
-                    <span>Mini Quiz</span>
-                </button>
-            </nav>
         </div>
     </header>
 
-    <!-- Contenedor Principal de Vistas -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Contenido Principal -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
-        <!-- ========================================================= -->
-        <!-- VISTA 1: CUADRO COMPARATIVO (TABLA INTERACTIVA)           -->
-        <!-- ========================================================= -->
-        <section id="view-tabla" class="view-section view-fade-in">
-            <!-- Controles y Filtros de Categoría -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-                <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
-                    <button data-cat="all" class="cat-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white border border-slate-600 transition-all">
+        <!-- ================================================================= -->
+        <!-- VISTA 1: MATRIZ COMPARATIVA EXPANDIDA (7 DIMENSIONES)             -->
+        <!-- ================================================================= -->
+        <section id="view-matriz" class="view-panel fade-in">
+            
+            <!-- Filtros por Eje Temático y Controles de Vista -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 no-print">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-mono uppercase text-zinc-500 mr-1">Eje:</span>
+                    <button data-eje="all" class="eje-filter active px-3 py-1.5 rounded-md text-xs font-semibold bg-ink text-white transition-all">
                         Todos (9)
                     </button>
-                    <button data-cat="Lógica Argumentativa" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-cyan-950/40 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-900/50 transition-all">
-                        <span class="inline-block w-2 h-2 rounded-full bg-cyan-400 mr-1.5"></span>Lógica Argumentativa
+                    <button data-eje="Estructura Lógica" class="eje-filter px-3 py-1.5 rounded-md text-xs font-medium bg-blue-50 text-cobalt border border-blue-200 hover:bg-blue-100 transition-all">
+                        Estructura Lógica (5)
                     </button>
-                    <button data-cat="Procesamiento Cognitivo" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-purple-950/40 text-purple-300 border border-purple-500/30 hover:bg-purple-900/50 transition-all">
-                        <span class="inline-block w-2 h-2 rounded-full bg-purple-400 mr-1.5"></span>Procesamiento Cognitivo
+                    <button data-eje="Operación Cognitiva" class="eje-filter px-3 py-1.5 rounded-md text-xs font-medium bg-amber-50 text-amberGold border border-amber-200 hover:bg-amber-100 transition-all">
+                        Operación Cognitiva (2)
                     </button>
-                    <button data-cat="Marco y Aplicación" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-950/40 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-900/50 transition-all">
-                        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1.5"></span>Marco y Aplicación
+                    <button data-eje="Marco Normativo y Praxis" class="eje-filter px-3 py-1.5 rounded-md text-xs font-medium bg-emerald-50 text-forest border border-emerald-200 hover:bg-emerald-100 transition-all">
+                        Marco y Praxis (2)
                     </button>
                 </div>
 
-                <div class="flex items-center gap-3 text-xs text-slate-400">
-                    <span><i class="fa-solid fa-star text-amber-400 mr-1"></i>Destacar fila</span>
-                    <span>•</span>
-                    <span><i class="fa-solid fa-up-right-and-down-left-from-center text-cyan-400 mr-1"></i>Clic para detalle</span>
-                </div>
+                <!-- Toggle para mostrar/ocultar columna de Errores Comunes -->
+                <label class="inline-flex items-center gap-2 text-xs font-medium text-zinc-700 cursor-pointer select-none bg-white px-3 py-1.5 rounded-md border border-zinc-200 shadow-sm">
+                    <input type="checkbox" id="toggleErrorsCol" checked class="rounded text-ink focus:ring-ink">
+                    <span>Mostrar columna "Error Común a Evitar"</span>
+                </label>
             </div>
 
-            <!-- Tabla Responsiva -->
-            <div class="glass-panel rounded-2xl overflow-hidden shadow-2xl border border-slate-800/90">
+            <!-- Tabla Comparativa de Alta Densidad y Legibilidad -->
+            <div class="bg-white rounded-xl border border-zinc-200 shadow-sm overflow-hidden">
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
+                    <table class="w-full text-left border-collapse" id="mainComparisonTable">
                         <thead>
-                            <tr class="bg-slate-900/90 border-b border-slate-800 text-[11px] font-mono uppercase tracking-wider text-slate-400">
-                                <th class="py-4 px-4 w-12 text-center">#</th>
-                                <th class="py-4 px-4 min-w-[180px]">Concepto</th>
-                                <th class="py-4 px-4 min-w-[260px]">Definición</th>
-                                <th class="py-4 px-4 min-w-[230px]">Función Principal</th>
-                                <th class="py-4 px-4 min-w-[250px]">Ejemplo Práctico</th>
-                                <th class="py-4 px-4 min-w-[170px]">Categoría</th>
-                                <th class="py-4 px-4 w-16 text-center">Fijar</th>
+                            <tr class="bg-zinc-100/90 border-b border-zinc-200 text-[11px] font-mono uppercase tracking-wider text-zinc-600">
+                                <th class="py-3.5 px-4 w-12 text-center">#</th>
+                                <th class="py-3.5 px-4 min-w-[190px] cursor-pointer hover:text-ink" onclick="sortTableByName()">
+                                    <div class="flex items-center gap-1.5">
+                                        <span>Concepto & Eje</span>
+                                        <i class="ph ph-arrows-down-up text-xs"></i>
+                                    </div>
+                                </th>
+                                <th class="py-3.5 px-4 min-w-[240px]">Definición Técnica</th>
+                                <th class="py-3.5 px-4 min-w-[200px]">Propósito / Rol</th>
+                                <th class="py-3.5 px-4 min-w-[160px]">Momento de Uso</th>
+                                <th class="py-3.5 px-4 min-w-[240px]">Ejemplo Aplicado</th>
+                                <th class="py-3.5 px-4 min-w-[210px] error-col">Error Común a Evitar</th>
+                                <th class="py-3.5 px-4 w-14 text-center no-print">Ficha</th>
                             </tr>
                         </thead>
-                        <tbody id="tableBody" class="divide-y divide-slate-800/70 text-sm">
-                            <!-- Filas generadas dinámicamente por JS -->
+                        <tbody id="matrixTableBody" class="divide-y divide-zinc-200 text-xs sm:text-sm">
+                            <!-- Generado dinámicamente -->
                         </tbody>
                     </table>
                 </div>
-                
-                <!-- Estado vacío en búsqueda -->
-                <div id="emptyTableState" class="hidden py-14 px-4 text-center">
-                    <div class="w-14 h-14 rounded-full bg-slate-800/80 flex items-center justify-center mx-auto mb-3 text-slate-400 text-xl">
-                        <i class="fa-solid fa-filter-circle-xmark"></i>
-                    </div>
-                    <h3 class="text-base font-semibold text-slate-200">No se encontraron coincidencias</h3>
-                    <p class="text-sm text-slate-400 mt-1">Intenta con otra palabra clave o restablece los filtros de categoría.</p>
-                    <button id="resetFiltersBtn" class="mt-4 px-4 py-2 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-xs font-semibold hover:bg-cyan-500/30 transition-all">
-                        Restablecer filtros
+
+                <!-- Mensaje cuando no hay resultados -->
+                <div id="noResultsBox" class="hidden py-14 px-6 text-center">
+                    <i class="ph ph-file-search text-4xl text-zinc-300 mb-2"></i>
+                    <p class="font-serif text-lg font-semibold text-ink">Sin coincidencias en la matriz</p>
+                    <p class="text-xs text-muted mt-1">Prueba buscando con otros términos o limpia los filtros activos.</p>
+                    <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 bg-ink text-white text-xs font-semibold rounded-lg">
+                        Mostrar todos los conceptos
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- VISTA 2: TARJETAS DE ESTUDIO (FLIP CARDS)                 -->
-        <!-- ========================================================= -->
-        <section id="view-tarjetas" class="view-section hidden view-fade-in">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-                <div>
-                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-graduation-cap text-purple-400"></i>
-                        Tarjetas de Repaso Activo
-                    </h2>
-                    <p class="text-xs sm:text-sm text-slate-400">Haz clic sobre cualquier tarjeta para voltearla y descubrir su función y ejemplo práctico.</p>
-                </div>
-                <button id="flipAllBtn" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-purple-500/15 text-purple-300 border border-purple-500/40 text-xs font-semibold hover:bg-purple-500/25 transition-all flex items-center gap-2">
-                    <i class="fa-solid fa-rotate"></i>
-                    <span>Voltear todas</span>
-                </button>
-            </div>
-
-            <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Tarjetas generadas dinámicamente -->
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- VISTA 3: RELACIONES CLAVE (MAPA VISUAL INTERACTIVO)       -->
-        <!-- ========================================================= -->
-        <section id="view-relaciones" class="view-section hidden view-fade-in">
-            <div class="mb-6">
-                <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                    <i class="fa-solid fa-diagram-project text-emerald-400"></i>
-                    Arquitectura y Conexión entre Conceptos
-                </h2>
-                <p class="text-xs sm:text-sm text-slate-400">Selecciona cualquier nodo del mapa para inspeccionar cómo interactúa dentro del proceso metodológico.</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Diagrama Estructurado (8 columnas) -->
-                <div class="lg:col-span-8 space-y-6">
-                    
-                    <!-- Bloque 1: Estructura Lógica Lineal -->
-                    <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-cyan-500/30 relative overflow-hidden">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-semibold flex items-center gap-2">
-                                <i class="fa-solid fa-arrow-right-long"></i> 1. Estructura Lógica del Discurso
-                            </span>
-                            <span class="text-[11px] text-slate-400">Secuencia deductiva / inductiva</span>
-                        </div>
-                        
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-1">
-                            <button onclick="selectNode(4)" class="node-pill flex-1 p-3 rounded-xl bg-slate-900/90 border border-cyan-500/40 hover:border-cyan-400 hover:bg-cyan-950/40 text-center transition-all group">
-                                <div class="text-[10px] font-mono text-cyan-400 mb-0.5">BASE</div>
-                                <div class="font-bold text-sm text-white group-hover:text-cyan-300">La Premisa</div>
-                            </button>
-                            <i class="fa-solid fa-chevron-right text-cyan-500/70 self-center rotate-90 sm:rotate-0 my-1 sm:my-0"></i>
-                            
-                            <button onclick="selectNode(3)" class="node-pill flex-1 p-3 rounded-xl bg-slate-900/90 border border-cyan-500/40 hover:border-cyan-400 hover:bg-cyan-950/40 text-center transition-all group">
-                                <div class="text-[10px] font-mono text-cyan-400 mb-0.5">EJE</div>
-                                <div class="font-bold text-sm text-white group-hover:text-cyan-300">La Tesis</div>
-                            </button>
-                            <i class="fa-solid fa-chevron-right text-cyan-500/70 self-center rotate-90 sm:rotate-0 my-1 sm:my-0"></i>
-                            
-                            <button onclick="selectNode(1)" class="node-pill flex-1 p-3 rounded-xl bg-slate-900/90 border border-cyan-500/40 hover:border-cyan-400 hover:bg-cyan-950/40 text-center transition-all group">
-                                <div class="text-[10px] font-mono text-cyan-400 mb-0.5">DESARROLLO</div>
-                                <div class="font-bold text-sm text-white group-hover:text-cyan-300">Argumentación</div>
-                            </button>
-                            <i class="fa-solid fa-chevron-right text-cyan-500/70 self-center rotate-90 sm:rotate-0 my-1 sm:my-0"></i>
-                            
-                            <button onclick="selectNode(5)" class="node-pill flex-1 p-3 rounded-xl bg-slate-900/90 border border-cyan-500/40 hover:border-cyan-400 hover:bg-cyan-950/40 text-center transition-all group">
-                                <div class="text-[10px] font-mono text-cyan-400 mb-0.5">CIERRE</div>
-                                <div class="font-bold text-sm text-white group-hover:text-cyan-300">Conclusiones</div>
-                            </button>
-                            <i class="fa-solid fa-chevron-right text-cyan-500/70 self-center rotate-90 sm:rotate-0 my-1 sm:my-0"></i>
-                            
-                            <button onclick="selectNode(6)" class="node-pill flex-1 p-3 rounded-xl bg-slate-900/90 border border-cyan-500/40 hover:border-cyan-400 hover:bg-cyan-950/40 text-center transition-all group">
-                                <div class="text-[10px] font-mono text-cyan-400 mb-0.5">PROYECCIÓN</div>
-                                <div class="font-bold text-sm text-white group-hover:text-cyan-300">Recomendaciones</div>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Bloque 2 y 3 en cuadrícula -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <!-- Procesamiento Cognitivo -->
-                        <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-purple-500/30">
-                            <div class="mb-4">
-                                <span class="text-xs font-mono uppercase tracking-wider text-purple-400 font-semibold flex items-center gap-2">
-                                    <i class="fa-solid fa-arrows-left-right"></i> 2. Procesamiento Cognitivo
-                                </span>
-                                <p class="text-xs text-slate-400 mt-1">Operaciones complementarias del pensamiento</p>
-                            </div>
-                            
-                            <div class="flex items-center justify-between gap-3">
-                                <button onclick="selectNode(8)" class="node-pill flex-1 p-4 rounded-xl bg-slate-900/90 border border-purple-500/40 hover:border-purple-400 hover:bg-purple-950/40 text-center transition-all">
-                                    <i class="fa-solid fa-magnifying-glass-chart text-purple-400 text-lg mb-1.5"></i>
-                                    <div class="font-bold text-sm text-white">Análisis</div>
-                                    <div class="text-[11px] text-slate-400 mt-0.5">Descomponer el todo</div>
-                                </button>
-                                
-                                <div class="flex flex-col items-center text-purple-400 px-1">
-                                    <i class="fa-solid fa-right-left text-base"></i>
-                                    <span class="text-[9px] font-mono mt-1">DUALIDAD</span>
-                                </div>
-
-                                <button onclick="selectNode(7)" class="node-pill flex-1 p-4 rounded-xl bg-slate-900/90 border border-purple-500/40 hover:border-purple-400 hover:bg-purple-950/40 text-center transition-all">
-                                    <i class="fa-solid fa-compress text-purple-400 text-lg mb-1.5"></i>
-                                    <div class="font-bold text-sm text-white">Síntesis</div>
-                                    <div class="text-[11px] text-slate-400 mt-0.5">Integrar lo esencial</div>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Marco Regulador y Práctica -->
-                        <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-emerald-500/30">
-                            <div class="mb-4">
-                                <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-2">
-                                    <i class="fa-solid fa-compass"></i> 3. Marco y Praxis
-                                </span>
-                                <p class="text-xs text-slate-400 mt-1">Regulación moral y aplicación colaborativa</p>
-                            </div>
-                            
-                            <div class="flex items-center justify-between gap-3">
-                                <button onclick="selectNode(2)" class="node-pill flex-1 p-4 rounded-xl bg-slate-900/90 border border-emerald-500/40 hover:border-emerald-400 hover:bg-emerald-950/40 text-center transition-all">
-                                    <i class="fa-solid fa-scale-balanced text-emerald-400 text-lg mb-1.5"></i>
-                                    <div class="font-bold text-sm text-white">La Ética</div>
-                                    <div class="text-[11px] text-slate-400 mt-0.5">Brújula normativa</div>
-                                </button>
-                                
-                                <div class="flex flex-col items-center text-emerald-400 px-1">
-                                    <i class="fa-solid fa-plus text-sm"></i>
-                                </div>
-
-                                <button onclick="selectNode(9)" class="node-pill flex-1 p-4 rounded-xl bg-slate-900/90 border border-emerald-500/40 hover:border-emerald-400 hover:bg-emerald-950/40 text-center transition-all">
-                                    <i class="fa-solid fa-users-gear text-emerald-400 text-lg mb-1.5"></i>
-                                    <div class="font-bold text-sm text-white">Talleres</div>
-                                    <div class="text-[11px] text-slate-400 mt-0.5">Aprender haciendo</div>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+        <!-- ================================================================= -->
+        <!-- VISTA 2: COMPARADOR LADO A LADO (VERSUS INTERACTIVO)              -->
+        <!-- ================================================================= -->
+        <section id="view-versus" class="view-panel hidden fade-in">
+            <div class="bg-white rounded-xl border border-zinc-200 p-6 sm:p-8 shadow-sm">
+                <div class="max-w-3xl mb-6">
+                    <span class="text-xs font-mono uppercase tracking-wider text-cobalt font-semibold">Contraste Directo</span>
+                    <h2 class="font-serif text-2xl font-bold text-ink mt-1">Comparador Analítico: Concepto A vs. Concepto B</h2>
+                    <p class="text-sm text-muted mt-1">
+                        Selecciona dos conceptos que suelan confundirse (por ejemplo, <em>Análisis vs. Síntesis</em>, <em>Tesis vs. Premisa</em> o <em>Conclusiones vs. Recomendaciones</em>) para contrastar sus diferencias clave.
+                    </p>
                 </div>
 
-                <!-- Panel Inspector de Nodo Seleccionado (4 columnas) -->
-                <div class="lg:col-span-4">
-                    <div id="nodeInspector" class="glass-panel rounded-2xl p-6 border border-slate-700/80 h-full flex flex-col justify-between">
-                        <!-- Contenido cargado por JS -->
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- VISTA 4: MINI QUIZ INTERACTIVO                            -->
-        <!-- ========================================================= -->
-        <section id="view-quiz" class="view-section hidden view-fade-in">
-            <div class="max-w-3xl mx-auto">
-                <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-slate-800 shadow-2xl">
-                    
-                    <!-- Cabecera del Quiz -->
-                    <div class="flex items-center justify-between pb-5 mb-6 border-b border-slate-800">
-                        <div>
-                            <span class="text-xs font-mono uppercase tracking-wider text-cyan-400">Autoevaluación Rápida</span>
-                            <h2 class="text-xl font-bold text-white mt-0.5">Comprueba tu dominio conceptual</h2>
-                        </div>
-                        <div id="quizProgressBadge" class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-slate-300">
-                            Pregunta 1 de 6
-                        </div>
-                    </div>
-
-                    <!-- Contenedor de Pregunta Activa -->
-                    <div id="quizContainer">
-                        <!-- Barra de progreso -->
-                        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-6">
-                            <div id="quizProgressBar" class="h-full bg-gradient-to-r from-cyan-400 via-purple-400 to-emerald-400 transition-all duration-500" style="width: 16.66%"></div>
-                        </div>
-
-                        <h3 id="quizQuestionText" class="text-base sm:text-lg font-semibold text-white leading-relaxed mb-6">
-                            <!-- Pregunta -->
-                        </h3>
-
-                        <div id="quizOptions" class="space-y-3">
-                            <!-- Opciones -->
-                        </div>
-
-                        <!-- Retroalimentación inmediata -->
-                        <div id="quizFeedback" class="hidden mt-5 p-4 rounded-xl text-sm border">
-                            <!-- Texto retroalimentación -->
-                        </div>
-
-                        <div class="mt-6 flex justify-end">
-                            <button id="nextQuestionBtn" class="hidden px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold text-sm hover:opacity-95 transition-all shadow-lg">
-                                Siguiente pregunta <i class="fa-solid fa-arrow-right ml-1.5"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Pantalla de Resultados Finales -->
-                    <div id="quizResultContainer" class="hidden text-center py-6">
-                        <div id="quizScoreIcon" class="w-20 h-20 rounded-full mx-auto flex items-center justify-center text-3xl mb-4 bg-cyan-500/20 text-cyan-400 border border-cyan-500/40">
-                            <i class="fa-solid fa-trophy"></i>
-                        </div>
-                        <h3 class="text-2xl font-extrabold text-white" id="quizResultTitle">¡Excelente trabajo!</h3>
-                        <p class="text-slate-400 text-sm mt-2 max-w-md mx-auto" id="quizResultMessage">
-                            Has completado el cuestionario sobre metodología y argumentación.
-                        </p>
-                        
-                        <div class="my-6 inline-flex items-baseline gap-2 px-6 py-4 rounded-2xl bg-slate-900/90 border border-slate-800">
-                            <span id="quizFinalScore" class="text-4xl font-extrabold bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">6</span>
-                            <span class="text-slate-400 font-mono text-sm">/ 6 aciertos</span>
-                        </div>
-
-                        <div>
-                            <button id="restartQuizBtn" class="px-6 py-3 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-semibold text-sm hover:bg-cyan-500/30 transition-all">
-                                <i class="fa-solid fa-rotate-right mr-2"></i>Intentar de nuevo
-                            </button>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer discreto -->
-    <footer class="border-t border-slate-800/70 py-5 mt-10 text-center text-xs text-slate-500">
-        <div class="max-w-7xl mx-auto px-4">
-            Recurso Interactivo de Metodología Académica y Pensamiento Crítico • Diseñado para estudio y presentaciones.
-        </div>
-    </footer>
-
-    <!-- ========================================================= -->
-    <!-- MODAL DE DETALLE DE CONCEPTO                              -->
-    <!-- ========================================================= -->
-    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md transition-opacity">
-        <div class="glass-panel max-w-2xl w-full rounded-2xl border border-slate-700/90 shadow-2xl overflow-hidden transform transition-all" id="modalContent">
-            <!-- Rellenado dinámicamente -->
-        </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- LÓGICA DE DATOS E INTERACTIVIDAD (JAVASCRIPT)             -->
-    <!-- ========================================================= -->
-    <script>
-        // Base de datos estructurada de los 9 conceptos
-        const conceptosData = [
-            {
-                id: 1,
-                nombre: "La Argumentación",
-                categoria: "Lógica Argumentativa",
-                color: "cyan",
-                icono: "fa-comments",
-                definicion: "Proceso discursivo y lógico mediante el cual se exponen razones, evidencias y pruebas estructuradas para defender, justificar o refutar una idea o postura.",
-                funcion: "Persuadir, convencer o demostrar racionalmente la validez de una postura ante un interlocutor o audiencia.",
-                ejemplo: "Un abogado presentando pruebas documentales, testimonios y artículos legales ante un juez para demostrar la inocencia de su cliente.",
-                conexion: "Actúa como el puente dinámico que conecta las premisas con la tesis, permitiendo llegar de manera sólida a las conclusiones."
-            },
-            {
-                id: 2,
-                nombre: "La Ética",
-                categoria: "Marco y Aplicación",
-                color: "emerald",
-                icono: "fa-scale-balanced",
-                definicion: "Rama de la filosofía que estudia la moral, los valores, el bien, el mal y los principios normativos que rigen la conducta humana en sociedad.",
-                funcion: "Orientar las acciones individuales, profesionales y colectivas hacia decisiones justas, honestas, responsables y respetuosas.",
-                ejemplo: "Un médico o investigador que mantiene estricta confidencialidad sobre los datos clínicos de sus pacientes y no manipula resultados.",
-                conexion: "Funciona como el marco regulador transversal que garantiza que la argumentación, el análisis y las conclusiones sean íntegros y veraces."
-            },
-            {
-                id: 3,
-                nombre: "La Tesis",
-                categoria: "Lógica Argumentativa",
-                color: "cyan",
-                icono: "fa-bullseye",
-                definicion: "Proposición central, afirmación fundamental o postura intelectual que se plantea al inicio y se busca sostener o demostrar a lo largo de un texto o debate.",
-                funcion: "Servir como eje rector, hipótesis o columna vertebral que da dirección y coherencia a todo el discurso argumentativo.",
-                ejemplo: "\"El uso excesivo de dispositivos móviles antes de dormir reduce significativamente la calidad del sueño y el rendimiento académico en adolescentes.\"",
-                conexion: "Es el núcleo que debe ser respaldado por las premisas y defendido mediante la argumentación."
-            },
-            {
-                id: 4,
-                nombre: "La Premisa",
-                categoria: "Lógica Argumentativa",
-                color: "cyan",
-                icono: "fa-cubes",
-                definicion: "Cada una de las proposiciones, datos comprobables o ideas previas que sirven de punto de partida o base lógica para sustentar un razonamiento.",
-                funcion: "Aportar los fundamentos, hechos o evidencias necesarias para inferir y validar una conclusión.",
-                ejemplo: "Premisa 1: Todos los seres humanos son mortales. Premisa 2: Sócrates es un ser humano.",
-                conexion: "Constituye los cimientos lógicos sobre los cuales se construyen tanto la tesis como las conclusiones."
-            },
-            {
-                id: 5,
-                nombre: "Las Conclusiones",
-                categoria: "Lógica Argumentativa",
-                color: "cyan",
-                icono: "fa-flag-checkered",
-                definicion: "Proposición final, resolución o cierre lógico al que se arriba tras evaluar, relacionar y contrastar las premisas y los hallazgos de un estudio.",
-                funcion: "Sintetizar los resultados obtenidos y confirmar, matizar o refutar la tesis o hipótesis planteada inicialmente.",
-                ejemplo: "Conclusión lógica: \"Por lo tanto, Sócrates es mortal.\" (O confirmar tras el estudio que las pantallas sí alteran el ciclo de sueño).",
-                conexion: "Representa el desenlace directo de la argumentación y el punto de partida indispensable para formular recomendaciones."
-            },
-            {
-                id: 6,
-                nombre: "Recomendaciones",
-                categoria: "Lógica Argumentativa",
-                color: "cyan",
-                icono: "fa-lightbulb",
-                definicion: "Sugerencias prácticas, líneas de acción futura o pautas de mejora que se derivan directamente de las conclusiones de una investigación o análisis.",
-                funcion: "Guiar la toma de decisiones, proponer soluciones aplicables y proyectar mejoras concretas a partir de los resultados.",
-                ejemplo: "\"Se sugiere implementar programas de higiene digital en escuelas secundarias y evitar pantallas 60 minutos antes de acostarse.\"",
-                conexion: "Transforma el conocimiento teórico de las conclusiones en propuestas prácticas de intervención."
-            },
-            {
-                id: 7,
-                nombre: "Síntesis",
-                categoria: "Procesamiento Cognitivo",
-                color: "purple",
-                icono: "fa-compress",
-                definicion: "Composición de un todo coherente mediante la reunión e integración de sus partes o ideas esenciales de forma breve, estructurada y fiel al original.",
-                funcion: "Condensar y articular la información más relevante de un tema complejo sin perder su sentido global ni distorsionar su significado.",
-                ejemplo: "Elaborar un resumen ejecutivo de dos párrafos que integra los hallazgos clave y conclusiones de un informe técnico de 60 páginas.",
-                conexion: "Opera como la contraparte complementaria del análisis: mientras el análisis divide, la síntesis reconstruye lo esencial."
-            },
-            {
-                id: 8,
-                nombre: "Análisis",
-                categoria: "Procesamiento Cognitivo",
-                color: "purple",
-                icono: "fa-magnifying-glass-chart",
-                definicion: "Examen detallado, metódico y profundo de un objeto, texto o problema, separando cada una de sus partes o variables para estudiarlas individualmente.",
-                funcion: "Comprender la estructura interna, las causas, los efectos, patrones y relaciones ocultas de un fenómeno.",
-                ejemplo: "Desglosar una campaña publicitaria evaluando por separado su público objetivo, tono del mensaje, psicología del color y métricas de alcance.",
-                conexion: "Proporciona la comprensión profunda necesaria para formular premisas sólidas y posteriormente elaborar una síntesis."
-            },
-            {
-                id: 9,
-                nombre: "Talleres",
-                categoria: "Marco y Aplicación",
-                color: "emerald",
-                icono: "fa-users-gear",
-                definicion: "Metodología de enseñanza-aprendizaje participativa, colaborativa y eminentemente práctica enfocada en el principio de 'aprender haciendo'.",
-                funcion: "Desarrollar habilidades técnicas, fomentar el trabajo en equipo y aplicar conocimientos teóricos en la resolución de problemas reales.",
-                ejemplo: "Una sesión grupal donde los participantes redactan sus propias tesis, intercambian premisas y reciben retroalimentación inmediata.",
-                conexion: "Es el espacio práctico donde se ejercitan en conjunto el análisis, la síntesis, la argumentación y la ética."
-            }
-        ];
-
-        // Preguntas del Mini Quiz
-        const quizQuestions = [
-            {
-                question: "¿Cuál es la función principal de 'La Tesis' dentro de un texto o debate académico?",
-                options: [
-                    "Sugerir acciones prácticas para el futuro tras finalizar el estudio.",
-                    "Servir como proposición central o eje rector que se busca demostrar.",
-                    "Separar un problema complejo en sus partes más pequeñas.",
-                    "Regular la conducta moral de los participantes del debate."
-                ],
-                correct: 1,
-                explanation: "¡Correcto! La tesis es la afirmación central o columna vertebral que da dirección a toda la argumentación."
-            },
-            {
-                question: "En la estructura lógica: 'Todos los metales conducen electricidad' y 'El cobre es un metal', ¿qué representan estas afirmaciones?",
-                options: [
-                    "Las recomendaciones",
-                    "La síntesis",
-                    "Las premisas",
-                    "Los talleres"
-                ],
-                correct: 2,
-                explanation: "¡Exacto! Las premisas son las proposiciones previas o evidencias base que permiten llegar a una conclusión lógica."
-            },
-            {
-                question: "¿Qué diferencia fundamentalmente al 'Análisis' de la 'Síntesis'?",
-                options: [
-                    "El análisis descompone un todo en partes para estudiarlo; la síntesis integra lo esencial en un todo breve.",
-                    "El análisis es exclusivamente grupal y la síntesis es individual.",
-                    "El análisis solo se usa en filosofía y la síntesis en matemáticas.",
-                    "No existe diferencia; ambos términos son sinónimos exactos."
-                ],
-                correct: 0,
-                explanation: "¡Muy bien! Son procesos cognitivos complementarios: analizar es desglosar y sintetizar es recomponer lo fundamental."
-            },
-            {
-                question: "Cuando un investigador propone medidas concretas de mejora basadas en los hallazgos finales de su estudio, está redactando:",
-                options: [
-                    "Premisas iniciales",
-                    "Recomendaciones",
-                    "Una tesis alternativa",
-                    "Un análisis descriptivo"
-                ],
-                correct: 1,
-                explanation: "¡Correcto! Las recomendaciones nacen de las conclusiones y orientan la toma de decisiones o acciones futuras."
-            },
-            {
-                question: "¿Qué concepto actúa como marco regulador que asegura la honestidad intelectual, el respeto y la transparencia en una investigación?",
-                options: [
-                    "La Argumentación",
-                    "La Síntesis",
-                    "La Ética",
-                    "La Premisa"
-                ],
-                correct: 2,
-                explanation: "¡Así es! La ética orienta las decisiones y garantiza integridad moral en todo el proceso investigativo y argumentativo."
-            },
-            {
-                question: "¿Cuál es el enfoque principal de la metodología de 'Talleres'?",
-                options: [
-                    "La memorización pasiva de definiciones teóricas.",
-                    "El aprendizaje participativo y práctico basado en 'aprender haciendo'.",
-                    "La redacción exclusiva de conclusiones sin debate.",
-                    "La evaluación individual mediante exámenes escritos."
-                ],
-                correct: 1,
-                explanation: "¡Excelente! Los talleres promueven la práctica colaborativa y la aplicación directa de habilidades."
-            }
-        ];
-
-        // Estado de la aplicación
-        let state = {
-            activeTab: 'tabla',
-            searchQuery: '',
-            selectedCategory: 'all',
-            pinnedIds: new Set([1, 3]), // Algunos destacados por defecto como muestra
-            selectedNodeId: 1,
-            allCardsFlipped: false,
-            quizIndex: 0,
-            quizScore: 0,
-            quizAnswered: false
-        };
-
-        // Helpers de estilos por color
-        const colorStyles = {
-            cyan: {
-                badge: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
-                text: 'text-cyan-400',
-                border: 'border-cyan-500/40',
-                bgSoft: 'bg-cyan-950/30',
-                iconBg: 'bg-cyan-500/20 text-cyan-300'
-            },
-            purple: {
-                badge: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
-                text: 'text-purple-400',
-                border: 'border-purple-500/40',
-                bgSoft: 'bg-purple-950/30',
-                iconBg: 'bg-purple-500/20 text-purple-300'
-            },
-            emerald: {
-                badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-                text: 'text-emerald-400',
-                border: 'border-emerald-500/40',
-                bgSoft: 'bg-emerald-950/30',
-                iconBg: 'bg-emerald-500/20 text-emerald-300'
-            }
-        };
-
-        // Filtrado de datos según búsqueda y categoría
-        function getFilteredConceptos() {
-            return conceptosData.filter(item => {
-                const matchesCat = state.selectedCategory === 'all' || item.categoria === state.selectedCategory;
-                const q = state.searchQuery.toLowerCase().trim();
-                const matchesSearch = !q || 
-                    item.nombre.toLowerCase().includes(q) ||
-                    item.definicion.toLowerCase().includes(q) ||
-                    item.funcion.toLowerCase().includes(q) ||
-                    item.ejemplo.toLowerCase().includes(q) ||
-                    item.categoria.toLowerCase().includes(q);
-                return matchesCat && matchesSearch;
-            });
-        }
-
-        // ==========================================
-        // RENDERIZADO VISTA 1: TABLA COMPARATIVA
-        // ==========================================
-        function renderTable() {
-            const tbody = document.getElementById('tableBody');
-            const emptyState = document.getElementById('emptyTableState');
-            const filtered = getFilteredConceptos();
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            tbody.innerHTML = filtered.map(item => {
-                const style = colorStyles[item.color];
-                const isPinned = state.pinnedIds.has(item.id);
-                const rowHighlight = isPinned ? 'bg-slate-800/50 border-l-2 border-l-amber-400' : 'hover:bg-slate-800/35';
-
-                return `
-                    <tr class="${rowHighlight} transition-colors cursor-pointer group" onclick="openModal(${item.id})">
-                        <td class="py-4 px-4 text-center font-mono text-xs text-slate-500">
-                            0${item.id}
-                        </td>
-                        <td class="py-4 px-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-9 h-9 rounded-lg ${style.iconBg} flex items-center justify-center shrink-0">
-                                    <i class="fa-solid ${item.icono} text-sm"></i>
-                                </div>
-                                <span class="font-bold text-white group-hover:${style.text} transition-colors">
-                                    ${item.nombre}
-                                </span>
-                            </div>
-                        </td>
-                        <td class="py-4 px-4 text-slate-300 leading-relaxed text-xs sm:text-sm">
-                            ${item.definicion}
-                        </td>
-                        <td class="py-4 px-4 text-slate-300 leading-relaxed text-xs sm:text-sm">
-                            ${item.funcion}
-                        </td>
-                        <td class="py-4 px-4 text-slate-400 italic leading-relaxed text-xs sm:text-sm">
-                            ${item.ejemplo}
-                        </td>
-                        <td class="py-4 px-4">
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium border ${style.badge}">
-                                ${item.categoria}
-                            </span>
-                        </td>
-                        <td class="py-4 px-4 text-center" onclick="event.stopPropagation()">
-                            <button onclick="togglePin(${item.id})" class="p-2 rounded-lg hover:bg-slate-700/60 transition-colors" title="${isPinned ? 'Quitar destacado' : 'Destacar fila'}">
-                                <i class="fa-solid fa-star ${isPinned ? 'text-amber-400' : 'text-slate-600 hover:text-slate-400'}"></i>
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function togglePin(id) {
-            if (state.pinnedIds.has(id)) {
-                state.pinnedIds.delete(id);
-            } else {
-                state.pinnedIds.add(id);
-            }
-            renderTable();
-        }
-
-        // ==========================================
-        // RENDERIZADO VISTA 2: TARJETAS DE ESTUDIO
-        // ==========================================
-        function renderCards() {
-            const grid = document.getElementById('cardsGrid');
-            const filtered = getFilteredConceptos();
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full py-12 text-center glass-panel rounded-2xl">
-                        <p class="text-slate-400 text-sm">No hay tarjetas que coincidan con tu búsqueda.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            grid.innerHTML = filtered.map(item => {
-                const style = colorStyles[item.color];
-                const flippedClass = state.allCardsFlipped ? 'flipped' : '';
-
-                return `
-                    <div class="flip-card ${flippedClass} h-80 perspective-1000 cursor-pointer" onclick="this.classList.toggle('flipped')">
-                        <div class="flip-card-inner">
-                            
-                            <!-- Frente de la Tarjeta -->
-                            <div class="flip-card-front glass-panel p-6 flex flex-col justify-between border ${style.border} hover:shadow-lg transition-shadow">
-                                <div>
-                                    <div class="flex items-center justify-between mb-4">
-                                        <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full border ${style.badge}">
-                                            ${item.categoria}
-                                        </span>
-                                        <span class="font-mono text-xs text-slate-500">#0${item.id}</span>
-                                    </div>
-                                    <div class="w-12 h-12 rounded-xl ${style.iconBg} flex items-center justify-center text-xl mb-4">
-                                        <i class="fa-solid ${item.icono}"></i>
-                                    </div>
-                                    <h3 class="text-xl font-bold text-white mb-2">${item.nombre}</h3>
-                                    <p class="text-sm text-slate-300 leading-relaxed line-clamp-4">
-                                        ${item.definicion}
-                                    </p>
-                                </div>
-                                <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-                                    <span>Clic para ver función y ejemplo</span>
-                                    <i class="fa-solid fa-rotate ${style.text}"></i>
-                                </div>
-                            </div>
-
-                            <!-- Reverso de la Tarjeta -->
-                            <div class="flip-card-back glass-panel p-6 flex flex-col justify-between bg-slate-900/95 border ${style.border}">
-                                <div class="space-y-3 overflow-y-auto pr-1">
-                                    <div class="flex items-center justify-between">
-                                        <h4 class="font-bold text-base ${style.text}">${item.nombre}</h4>
-                                        <i class="fa-solid fa-rotate text-slate-500 text-xs"></i>
-                                    </div>
-                                    <div>
-                                        <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-1">Función Principal</span>
-                                        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${item.funcion}</p>
-                                    </div>
-                                    <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-                                        <span class="text-[10px] font-mono uppercase tracking-wider ${style.text} block mb-1">Ejemplo Práctico</span>
-                                        <p class="text-xs text-slate-300 italic leading-relaxed">${item.ejemplo}</p>
-                                    </div>
-                                </div>
-                                <div class="pt-2 text-right">
-                                    <button onclick="event.stopPropagation(); openModal(${item.id})" class="text-xs font-semibold ${style.text} hover:underline">
-                                        Ampliar vista <i class="fa-solid fa-up-right-from-square ml-1"></i>
-                                    </button>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // ==========================================
-        // RENDERIZADO VISTA 3: RELACIONES CLAVE
-        // ==========================================
-        function selectNode(id) {
-            state.selectedNodeId = id;
-            renderNodeInspector();
-        }
-
-        function renderNodeInspector() {
-            const item = conceptosData.find(c => c.id === state.selectedNodeId) || conceptosData[0];
-            const style = colorStyles[item.color];
-            const inspector = document.getElementById('nodeInspector');
-
-            inspector.innerHTML = `
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded-full border ${style.badge}">
-                            ${item.categoria}
-                        </span>
-                        <span class="text-xs font-mono text-slate-500">Nodo #0${item.id}</span>
-                    </div>
-                    
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-12 h-12 rounded-xl ${style.iconBg} flex items-center justify-center text-xl shrink-0">
-                            <i class="fa-solid ${item.icono}"></i>
-                        </div>
-                        <h3 class="text-xl font-extrabold text-white">${item.nombre}</h3>
-                    </div>
-
-                    <div class="space-y-4 text-sm">
-                        <div>
-                            <h4 class="text-xs font-mono uppercase text-slate-400 mb-1">¿Qué es?</h4>
-                            <p class="text-slate-200 leading-relaxed">${item.definicion}</p>
-                        </div>
-                        <div class="p-3.5 rounded-xl ${style.bgSoft} border ${style.border}">
-                            <h4 class="text-xs font-mono uppercase ${style.text} mb-1">
-                                <i class="fa-solid fa-link mr-1"></i> Rol en el sistema
-                            </h4>
-                            <p class="text-slate-200 text-xs sm:text-sm leading-relaxed">${item.conexion}</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-6 pt-4 border-t border-slate-800">
-                    <button onclick="openModal(${item.id})" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition-all flex items-center justify-center gap-2">
-                        <span>Ver ficha completa y ejemplo</span>
-                        <i class="fa-solid fa-arrow-right"></i>
+                <!-- Selectores de Pares Frecuentes + Selectores Libres -->
+                <div class="flex flex-wrap items-center gap-2 mb-6 pb-6 border-b border-zinc-200">
+                    <span class="text-xs font-mono text-zinc-500 mr-1">Duelos frecuentes:</span>
+                    <button onclick="setVersusPair(8, 7)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amberGold border border-amber-200 hover:bg-amber-100 transition-all">
+                        Análisis vs. Síntesis
+                    </button>
+                    <button onclick="setVersusPair(3, 4)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-cobalt border border-blue-200 hover:bg-blue-100 transition-all">
+                        La Tesis vs. La Premisa
+                    </button>
+                    <button onclick="setVersusPair(5, 6)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-cobalt border border-blue-200 hover:bg-blue-100 transition-all">
+                        Conclusiones vs. Recomendaciones
+                    </button>
+                    <button onclick="setVersusPair(1, 2)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-forest border border-emerald-200 hover:bg-emerald-100 transition-all">
+                        Argumentación vs. Ética
                     </button>
                 </div>
-            `;
-        }
 
-        // ==========================================
-        // RENDERIZADO VISTA 4: MINI QUIZ
-        // ==========================================
-        function renderQuiz() {
-            const qContainer = document.getElementById('quizContainer');
-            const rContainer = document.getElementById('quizResultContainer');
-            const badge = document.getElementById('quizProgressBadge');
-
-            if (state.quizIndex >= quizQuestions.length) {
-                qContainer.classList.add('hidden');
-                rContainer.classList.remove('hidden');
-                badge.textContent = 'Completado';
-                document.getElementById('quizFinalScore').textContent = state.quizScore;
-                
-                const title = document.getElementById('quizResultTitle');
-                const msg = document.getElementById('quizResultMessage');
-                if (state.quizScore === quizQuestions.length) {
-                    title.textContent = '¡Dominio Absoluto!';
-                    msg.textContent = 'Respondiste correctamente todas las preguntas sobre lógica argumentativa, análisis, síntesis y ética.';
-                } else if (state.quizScore >= 4) {
-                    title.textContent = '¡Muy buen desempeño!';
-                    msg.textContent = 'Tienes una comprensión sólida de los conceptos. Repasa las tarjetas para alcanzar la perfección.';
-                } else {
-                    title.textContent = '¡Buen comienzo!';
-                    msg.textContent = 'Te recomendamos explorar el Cuadro Comparativo y las Tarjetas de Estudio antes de volver a intentarlo.';
-                }
-                return;
-            }
-
-            qContainer.classList.remove('hidden');
-            rContainer.classList.add('hidden');
-            state.quizAnswered = false;
-
-            const currentQ = quizQuestions[state.quizIndex];
-            badge.textContent = `Pregunta ${state.quizIndex + 1} de ${quizQuestions.length}`;
-            document.getElementById('quizProgressBar').style.width = `${((state.quizIndex + 1) / quizQuestions.length) * 100}%`;
-            document.getElementById('quizQuestionText').textContent = currentQ.question;
-            
-            const feedbackEl = document.getElementById('quizFeedback');
-            feedbackEl.classList.add('hidden');
-            document.getElementById('nextQuestionBtn').classList.add('hidden');
-
-            const optionsEl = document.getElementById('quizOptions');
-            optionsEl.innerHTML = currentQ.options.map((opt, idx) => `
-                <button onclick="handleQuizAnswer(${idx})" class="quiz-opt-btn w-full text-left p-4 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-cyan-400/60 hover:bg-slate-800/80 text-sm text-slate-200 transition-all flex items-center gap-3">
-                    <span class="w-7 h-7 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center font-mono text-xs text-slate-400 shrink-0">
-                        ${String.fromCharCode(65 + idx)}
-                    </span>
-                    <span>${opt}</span>
-                </button>
-            `).join('');
-        }
-
-        function handleQuizAnswer(selectedIdx) {
-            if (state.quizAnswered) return;
-            state.quizAnswered = true;
-
-            const currentQ = quizQuestions[state.quizIndex];
-            const isCorrect = selectedIdx === currentQ.correct;
-            if (isCorrect) state.quizScore++;
-
-            const buttons = document.querySelectorAll('.quiz-opt-btn');
-            buttons.forEach((btn, idx) => {
-                btn.disabled = true;
-                btn.classList.remove('hover:border-cyan-400/60', 'hover:bg-slate-800/80');
-                if (idx === currentQ.correct) {
-                    btn.classList.add('border-emerald-500', 'bg-emerald-950/40', 'text-emerald-200');
-                } else if (idx === selectedIdx && !isCorrect) {
-                    btn.classList.add('border-rose-500', 'bg-rose-950/40', 'text-rose-200');
-                } else {
-                    btn.classList.add('opacity-50');
-                }
-            });
-
-            const feedbackEl = document.getElementById('quizFeedback');
-            feedbackEl.classList.remove('hidden', 'bg-emerald-950/40', 'border-emerald-500/40', 'text-emerald-200', 'bg-rose-950/40', 'border-rose-500/40', 'text-rose-200');
-            
-            if (isCorrect) {
-                feedbackEl.classList.add('bg-emerald-950/40', 'border-emerald-500/40', 'text-emerald-200');
-                feedbackEl.innerHTML = `<i class="fa-solid fa-circle-check mr-2 text-emerald-400"></i>${currentQ.explanation}`;
-            } else {
-                feedbackEl.classList.add('bg-rose-950/40', 'border-rose-500/40', 'text-rose-200');
-                feedbackEl.innerHTML = `<i class="fa-solid fa-circle-xmark mr-2 text-rose-400"></i>${currentQ.explanation}`;
-            }
-
-            const nextBtn = document.getElementById('nextQuestionBtn');
-            nextBtn.classList.remove('hidden');
-            nextBtn.innerHTML = state.quizIndex === quizQuestions.length - 1 
-                ? 'Ver resultados <i class="fa-solid fa-flag-checkered ml-1.5"></i>' 
-                : 'Siguiente pregunta <i class="fa-solid fa-arrow-right ml-1.5"></i>';
-        }
-
-        // ==========================================
-        // MODAL DETALLADO
-        // ==========================================
-        function openModal(id) {
-            const item = conceptosData.find(c => c.id === id);
-            if (!item) return;
-
-            const style = colorStyles[item.color];
-            const modal = document.getElementById('detailModal');
-            const content = document.getElementById('modalContent');
-
-            content.innerHTML = `
-                <div class="p-6 sm:p-8">
-                    <div class="flex items-start justify-between gap-4 pb-5 border-b border-slate-800">
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-12 h-12 rounded-xl ${style.iconBg} flex items-center justify-center text-xl shrink-0">
-                                <i class="fa-solid ${item.icono}"></i>
-                            </div>
-                            <div>
-                                <span class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${style.badge}">
-                                    ${item.categoria}
-                                </span>
-                                <h3 class="text-2xl font-extrabold text-white mt-1">${item.nombre}</h3>
-                            </div>
-                        </div>
-                        <button onclick="closeModal()" class="p-2 rounded-xl bg-slate-800/80 text-slate-400 hover:text-white transition-colors">
-                            <i class="fa-solid fa-xmark text-lg"></i>
-                        </button>
+                <!-- Dropdowns de Selección -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                    <div>
+                        <label class="block text-xs font-mono uppercase text-zinc-500 mb-1.5">Concepto A (Izquierda)</label>
+                        <select id="selectConceptA" onchange="renderVersus()" class="w-full p-3 rounded-lg border border-zinc-300 bg-paper font-semibold text-sm text-ink focus:outline-none focus:border-ink">
+                            <!-- Opciones JS -->
+                        </select>
                     </div>
-
-                    <div class="space-y-5 my-6 text-sm">
-                        <div>
-                            <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">Definición Formal</h4>
-                            <p class="text-slate-200 leading-relaxed text-base">${item.definicion}</p>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
-                                <h4 class="text-xs font-mono uppercase tracking-wider ${style.text} mb-1.5">
-                                    <i class="fa-solid fa-gears mr-1.5"></i>Función Principal
-                                </h4>
-                                <p class="text-slate-300 leading-relaxed">${item.funcion}</p>
-                            </div>
-                            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
-                                <h4 class="text-xs font-mono uppercase tracking-wider ${style.text} mb-1.5">
-                                    <i class="fa-solid fa-diagram-project mr-1.5"></i>Conexión Metodológica
-                                </h4>
-                                <p class="text-slate-300 leading-relaxed">${item.conexion}</p>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-xl ${style.bgSoft} border ${style.border}">
-                            <h4 class="text-xs font-mono uppercase tracking-wider ${style.text} mb-1.5">
-                                <i class="fa-solid fa-quote-left mr-1.5"></i>Ejemplo Práctico Ilustrativo
-                            </h4>
-                            <p class="text-slate-200 italic leading-relaxed">${item.ejemplo}</p>
-                        </div>
-                    </div>
-
-                    <div class="flex justify-end pt-4 border-t border-slate-800">
-                        <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition-all">
-                            Cerrar vista detallada
-                        </button>
+                    <div>
+                        <label class="block text-xs font-mono uppercase text-zinc-500 mb-1.5">Concepto B (Derecha)</label>
+                        <select id="selectConceptB" onchange="renderVersus()" class="w-full p-3 rounded-lg border border-zinc-300 bg-paper font-semibold text-sm text-ink focus:outline-none focus:border-ink">
+                            <!-- Opciones JS -->
+                        </select>
                     </div>
                 </div>
-            `;
 
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
+                <!-- Tabla de Contraste Criterio por Criterio -->
+                <div id="versusResultContainer" class="overflow-x-auto">
+                    <!-- Generado dinámicamente -->
+                </div>
+            </div>
+        </section>
 
-        function closeModal() {
-            const modal = document.getElementById('detailModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
+        <!-- ================================================================= -->
+        <!-- VISTA 3: RUTA METODOLÓGICA (CASO INTEGRADOR PASO A PASO)          -->
+        <!-- ================================================================= -->
+        <section id="view-flujo" class="view-panel hidden fade-in">
+            <div class="bg-white rounded-xl border border-zinc-200 p-6 sm:p-8 shadow-sm">
+                <div class="max-w-3xl mb-8">
+                    <span class="text-xs font-mono uppercase tracking-wider text-forest font-semibold">Aplicación Holística</span>
+                    <h2 class="font-serif text-2xl font-bold text-ink mt-1">¿Cómo trabajan juntos los 9 conceptos en un proyecto real?</h2>
+                    <p class="text-sm text-muted mt-1">
+                        Observa la secuencia completa aplicada a un mismo caso de estudio: <strong>"El impacto de la Inteligencia Artificial en la evaluación universitaria"</strong>.
+                    </p>
+                </div>
 
-        // ==========================================
-        // EVENT LISTENERS Y NAVEGACIÓN
-        // ==========================================
-        document.addEventListener('DOMContentLoaded', () => {
-            // Inicializar renders
-            renderTable();
-            renderCards();
-            renderNodeInspector();
-            renderQuiz();
+                <div class="relative border-l-2 border-zinc-300 ml-3 sm:ml-6 space-y-8 pb-4" id="timelineContainer">
+                    <!-- Pasos generados por JS -->
+                </div>
+            </div>
+        </section>
 
-            // Navegación por Pestañas (Oculta completamente secciones inactivas)
-            const tabButtons = document.querySelectorAll('.tab-btn');
-            const viewSections = document.querySelectorAll('.view-section');
-
-            tabButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const targetTab = btn.dataset.tab;
-                    state.activeTab = targetTab;
-
-                    // Actualizar estilos de botones
-                    tabButtons.forEach(b => {
-                        b.classList.remove('active', 'bg-cyan-500/15', 'text-cyan-300', 'border-cyan-500/40', 'font-semibold');
-                        b.classList.add('text-slate-400', 'border-transparent', 'font-medium');
-                    });
-                    btn.classList.add('active', 'bg-cyan-500/15', 'text-cyan-300', 'border-cyan-500/40', 'font-semibold');
-                    btn.classList.remove('text-slate-400', 'border-transparent', 'font-medium');
-
-                    // Mostrar solo vista activa y ocultar completamente las demás
-                    viewSections.forEach(sec => {
-                        if (sec.id === `view-${targetTab}`) {
-                            sec.classList.remove('hidden');
-                        } else {
-                            sec.classList.add('hidden');
-                        }
-                    });
-                });
-            });
-
-            // Búsqueda en tiempo real
-            const searchInput = document.getElementById('searchInput');
-            const clearSearchBtn = document.getElementById('clearSearchBtn');
-
-            searchInput.addEventListener('input', (e) => {
-                state.searchQuery = e.target.value;
-                clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
-                renderTable();
-                renderCards();
-            });
-
-            clearSearchBtn.addEventListener('click', () => {
-                searchInput.value = '';
-                state.searchQuery = '';
-                clearSearchBtn.classList.add('hidden');
-                renderTable();
-                renderCards();
-            });
-
-            // Filtros por Categoría
-            const catButtons = document.querySelectorAll('.cat-btn');
-            catButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    state.selectedCategory = btn.dataset.cat;
-                    catButtons.forEach(b => b.classList.remove('ring-2', 'ring-white/40', 'font-bold'));
-                    btn.classList.add('ring-2', 'ring-white/40', 'font-bold');
-                    renderTable();
-                });
-            });
-
-            // Restablecer filtros
-            document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-                state.searchQuery = '';
-                state.selectedCategory = 'all';
-                searchInput.value = '';
-                clearSearchBtn.classList.add('hidden');
-                catButtons.forEach(b => b.classList.remove('ring-2', 'ring-white/40', 'font-bold'));
-                renderTable();
-                renderCards();
-            });
-
-            // Voltear todas las tarjetas
-            document.getElementById('flipAllBtn').addEventListener('click', () => {
-                state.allCardsFlipped = !state.allCardsFlipped;
-                renderCards();
-            });
-
-            // Controles del Quiz
-            document.getElementById('nextQuestionBtn').addEventListener('click', () => {
-                state.quizIndex++;
-                renderQuiz();
-            });
-
-            document.getElementById('restartQuizBtn').addEventListener('click', () => {
-                state.quizIndex = 0;
-                state.quizScore = 0;
-                renderQuiz();
-            });
-
-            // Cerrar modal al hacer clic fuera o con Escape
-            document.getElementById('detailModal').addEventListener('click', (e) => {
-                if (e.target.id === 'detailModal') closeModal();
-            });
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') closeModal();
-            });
-        });
-    </script>
-</body>
-</html>
+        <!-- ================================================================= -->
+        <!-- VISTA 4: EVALUACIÓN DE APLICACIÓN (MINI QUIZ ANALÍTICO)           -->
+        <!-- ================================================================= -->
+        <section id="view-evaluacion" class="view-panel hidden fade-in">
+            <div class="max-w-3xl mx-auto bg-white rounded-xl border border-zinc-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center justify-between pb-4 mb-6 border-b border-
